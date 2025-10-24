@@ -2,29 +2,20 @@ package main
 
 import "fmt"
 
-func swap(a, b *int) {
-	*a, *b = *b, *a
-}
-
 func transferZero(a []int) []int {
-	z, nz := 0, 0
-	for a[z] != 0 && z < len(a)-1 {
-		z += 1
+	z := 0
+	for z < len(a) && a[z] != 0 {
+		z++
 	}
-	nz = z
-	for a[nz] == 0 && nz < len(a)-1 {
-		nz += 1
-	}
-	for z < len(a)-1 && nz < len(a)-1 {
-		swap(&a[z], &a[nz])
-		for a[z] != 0 && z < len(a)-1 {
-			z += 1
+
+	nz := z + 1
+	for nz < len(a) {
+		if a[nz] != 0 && z < nz {
+			a[z], a[nz] = a[nz], a[z]
+			z++
 		}
-		for a[nz] == 0 && nz < len(a)-1 {
-			nz += 1
-		}
+		nz++
 	}
-	swap(&a[z], &a[nz])
 	return a
 }
 

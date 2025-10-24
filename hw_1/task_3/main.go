@@ -2,17 +2,11 @@ package main
 
 import "fmt"
 
-func swap(a, b *int) {
-	*a, *b = *b, *a
-}
-
 func revArr(a []int, i, j int) []int {
-	l := i
-	r := j
-	for l < r {
-		swap(&a[l], &a[r])
-		r -= 1
-		l += 1
+	for i < j {
+		a[i], a[j] = a[j], a[i]
+		j -= 1
+		i += 1
 	}
 	return a
 }

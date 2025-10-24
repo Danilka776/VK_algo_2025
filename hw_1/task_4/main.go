@@ -2,20 +2,16 @@ package main
 
 import "fmt"
 
-func swap(a, b *int) {
-	*a, *b = *b, *a
-}
-
 func mergeArr(a, b []int) []int {
 	ra := len(a) - len(b) - 1
 	rb := len(b) - 1
 	r := len(a) - 1
 	for rb >= 0 {
 		if ra >= 0 && a[ra] > b[rb] {
-			swap(&a[ra], &a[r])
+			a[ra], a[r] = a[r], a[ra]
 			ra -= 1
 		} else {
-			swap(&b[rb], &a[r])
+			b[rb], a[r] = a[r], b[rb]
 			rb -= 1
 		}
 		r -= 1
